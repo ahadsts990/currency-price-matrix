@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        label,
+        select,
+        input {
+            width: 100%;
+            margin: 10px 0;
+            padding: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <form class="container" onsubmit="convertCurrency(event)">
+        <h2>Currency Converter</h2>
+
+        <label for="fromCurrency">From Currency</label>
+        <select id="fromCurrency">
+            <option value="USD">United States (USD)</option>
+            <option value="AUD">Australia (AUD)</option>
+            <option value="BRL">Brazil (BRL)</option>
+            <option value="CAD">Canada (CAD)</option>
+            <option value="CLP">Chile (CLP)</option>
+            <option value="COP">Colombia (COP)</option>
+            <option value="EGP">Egypt (EGP)</option>
+            <option value="EUR">Eurozone (EUR)</option>
+            <option value="GBP">United Kingdom (GBP)</option>
+            <option value="IDR">Indonesia (IDR)</option>
+            <option value="INR">India (INR)</option>
+            <option value="JPY">Japan (JPY)</option>
+            <option value="PKR">Pakistan (PKR)</option>
+            <option value="KRW">South Korea (KRW)</option>
+            <option value="MXN">Mexico (MXN)</option>
+            <option value="MYR">Malaysia (MYR)</option>
+            <option value="NGN">Nigeria (NGN)</option>
+            <option value="NOK">Norway (NOK)</option>
+            <option value="PEN">Peru (PEN)</option>
+            <option value="PHP">Philippines (PHP)</option>
+            <option value="PLN">Poland (PLN)</option>
+            <option value="RON">Romania (RON)</option>
+            <option value="RUB">Russia (RUB)</option>
+            <option value="SGD">Singapore (SGD)</option>
+            <option value="THB">Thailand (THB)</option>
+            <option value="TRY">Turkey (TRY)</option>
+            <option value="TWD">Taiwan (TWD)</option>
+            <option value="VND">Vietnam (VND)</option>
+            <option value="ZAR">South Africa (ZAR)</option>
+        </select>
+
+        <label for="toCurrency">To Currency</label>
+        <select id="toCurrency">
+            <option value="USD">United States (USD)</option>
+            <option value="AUD">Australia (AUD)</option>
+            <option value="BRL">Brazil (BRL)</option>
+            <option value="CAD">Canada (CAD)</option>
+            <option value="CLP">Chile (CLP)</option>
+            <option value="COP">Colombia (COP)</option>
+            <option value="EGP">Egypt (EGP)</option>
+            <option value="EUR">Eurozone (EUR)</option>
+            <option value="GBP">United Kingdom (GBP)</option>
+            <option value="IDR">Indonesia (IDR)</option>
+            <option value="INR">India (INR)</option>
+            <option value="JPY">Japan (JPY)</option>
+            <option value="PKR">Pakistan (PKR)</option>
+            <option value="KRW">South Korea (KRW)</option>
+            <option value="MXN">Mexico (MXN)</option>
+            <option value="MYR">Malaysia (MYR)</option>
+            <option value="NGN">Nigeria (NGN)</option>
+            <option value="NOK">Norway (NOK)</option>
+            <option value="PEN">Peru (PEN)</option>
+            <option value="PHP">Philippines (PHP)</option>
+            <option value="PLN">Poland (PLN)</option>
+            <option value="RON">Romania (RON)</option>
+            <option value="RUB">Russia (RUB)</option>
+            <option value="SGD">Singapore (SGD)</option>
+            <option value="THB">Thailand (THB)</option>
+            <option value="TRY">Turkey (TRY)</option>
+            <option value="TWD">Taiwan (TWD)</option>
+            <option value="VND">Vietnam (VND)</option>
+            <option value="ZAR">South Africa (ZAR)</option>
+        </select>
+
+        <label for="amount">Amount</label>
+        <input type="number" id="amount" placeholder="Enter amount" />
+
+        <button type="submit">Convert</button>
+
+        <div class="result" id="result"></div>
+    </form>
+
+    <script>
+        const price_matrix = [
+            { "currency": "US Dollar", "code": "USD", "symbol": "$", "country": "United States", "tier1_price": 19.99, "ratio_to_usd": 1.0 },
+            { "currency": "Australian Dollar", "code": "AUD", "symbol": "$", "country": "Australia", "tier1_price": 29.99, "ratio_to_usd": 1.50 },
+            { "currency": "Brazilian Real", "code": "BRL", "symbol": "R$", "country": "Brazil", "tier1_price": 79.90, "ratio_to_usd": 4.00 },
+            { "currency": "Canadian Dollar", "code": "CAD", "symbol": "$", "country": "Canada", "tier1_price": 24.99, "ratio_to_usd": 1.25 },
+            { "currency": "Chilean Peso", "code": "CLP", "symbol": "$", "country": "Chile", "tier1_price": 12990, "ratio_to_usd": 649.82 },
+            { "currency": "Colombian Peso", "code": "COP", "symbol": "$", "country": "Colombia", "tier1_price": 59900, "ratio_to_usd": 2995.50 },
+            { "currency": "Egyptian Pound", "code": "EGP", "symbol": "£", "country": "Egypt", "tier1_price": 399.99, "ratio_to_usd": 20.00 },
+            { "currency": "Euro", "code": "EUR", "symbol": "€", "country": "Eurozone", "tier1_price": 19.99, "ratio_to_usd": 1.00 },
+            { "currency": "British Pound", "code": "GBP", "symbol": "£", "country": "United Kingdom", "tier1_price": 19.99, "ratio_to_usd": 1.00 },
+            { "currency": "Indonesian Rupiah", "code": "IDR", "symbol": "Rp", "country": "Indonesia", "tier1_price": 249000, "ratio_to_usd": 12456.23 },
+            { "currency": "Pakistani Rupee", "code": "PKR", "symbol": "₨", "country": "Pakistan", "tier1_price": 2397, "ratio_to_usd": 119.91 },
+            { "currency": "Indian Rupee", "code": "INR", "symbol": "₹", "country": "India", "tier1_price": 799, "ratio_to_usd": 39.97 },
+            { "currency": "Japanese Yen", "code": "JPY", "symbol": "¥", "country": "Japan", "tier1_price": 2600, "ratio_to_usd": 130.07 },
+            { "currency": "South Korean Won", "code": "KRW", "symbol": "₩", "country": "South Korea", "tier1_price": 25000, "ratio_to_usd": 1251.13 },
+            { "currency": "Mexican Peso", "code": "MXN", "symbol": "$", "country": "Mexico", "tier1_price": 349, "ratio_to_usd": 17.46 },
+            { "currency": "Malaysian Ringgit", "code": "MYR", "symbol": "RM", "country": "Malaysia", "tier1_price": 69.90, "ratio_to_usd": 3.50 },
+            { "currency": "Nigerian Naira", "code": "NGN", "symbol": "₦", "country": "Nigeria", "tier1_price": 14900, "ratio_to_usd": 745.37 },
+            { "currency": "Norwegian Krone", "code": "NOK", "symbol": "kr", "country": "Norway", "tier1_price": 229, "ratio_to_usd": 11.46 },
+            { "currency": "Peruvian Sol", "code": "PEN", "symbol": "S/.", "country": "Peru", "tier1_price": 59.90, "ratio_to_usd": 3.00 },
+            { "currency": "Philippine Peso", "code": "PHP", "symbol": "₱", "country": "Philippines", "tier1_price": 799, "ratio_to_usd": 39.97 },
+            { "currency": "Polish Zloty", "code": "PLN", "symbol": "zł", "country": "Poland", "tier1_price": 79.99, "ratio_to_usd": 4.00 },
+            { "currency": "Romanian Leu", "code": "RON", "symbol": "lei", "country": "Romania", "tier1_price": 70, "ratio_to_usd": 3.50 },
+            { "currency": "Russian Ruble", "code": "RUB", "symbol": "₽", "country": "Russia", "tier1_price": 1590, "ratio_to_usd": 79.54 },
+            { "currency": "Singapore Dollar", "code": "SGD", "symbol": "$", "country": "Singapore", "tier1_price": 24.98, "ratio_to_usd": 1.25 },
+            { "currency": "Thai Baht", "code": "THB", "symbol": "฿", "country": "Thailand", "tier1_price": 599, "ratio_to_usd": 29.96 },
+            { "currency": "Turkish Lira", "code": "TRY", "symbol": "₺", "country": "Turkey", "tier1_price": 249.99, "ratio_to_usd": 12.51 },
+            { "currency": "Taiwan Dollar", "code": "TWD", "symbol": "$", "country": "Taiwan", "tier1_price": 690, "ratio_to_usd": 34.52 },
+            { "currency": "Vietnamese Dong", "code": "VND", "symbol": "₫", "country": "Vietnam", "tier1_price": 399000, "ratio_to_usd": 19961.98 },
+            { "currency": "South African Rand", "code": "ZAR", "symbol": "R", "country": "South Africa", "tier1_price": 299.99, "ratio_to_usd": 15.00 },
+        ];
+
+
+        function convertCurrency(event) {
+            event.preventDefault()
+            const fromCurrency = document.getElementById("fromCurrency").value;
+            const toCurrency = document.getElementById("toCurrency").value;
+            const amount = parseFloat(document.getElementById("amount").value);
+
+            if (isNaN(amount) || amount <= 0) {
+                alert("Please enter a valid amount.");
+                return;
+            }
+
+            const from = price_matrix.find(currency => currency.code === fromCurrency);
+            const to = price_matrix.find(currency => currency.code === toCurrency);
+
+            if (!from || !to) {
+                console.error("Currency not found in the price matrix");
+                return;
+            }
+
+            // Convert amount to USD first
+            const priceInUSD = amount / from.ratio_to_usd;
+
+            // Convert USD to the target currency
+            const convertedPrice = priceInUSD * to.ratio_to_usd;
+
+            // Display the result
+            document.getElementById("result").innerText = `Converted Price: ${convertedPrice.toFixed(2)} ${to.currency}`;
+        }
+    </script>
+
+</body>
+
+</html>
